@@ -16,6 +16,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+import java.util.Comparator;
 import java.util.List;
 
 @Service
@@ -84,9 +86,18 @@ public class MatchService {
     }
 
     public MatchSummaryResponse findNextClubMatch() {
-        return matchRepository.findByPlayed(false).stream()
+        LocalDateTime now = LocalDateTime.now();
+        Comparator<Match> byDateTime = Comparator.comparing(Match::getDate).thenComparing(Match::getTime);
+
+        List<Match> unplayedClubMatches = matchRepository.findByPlayed(false).stream()
                 .filter(match -> match.involvesClub(CLUB_NAME))
+                .sorted(byDateTime)
+                .toList();
+
+        return unplayedClubMatches.stream()
+                .filter(match -> !LocalDateTime.of(match.getDate(), match.getTime()).isBefore(now))
                 .findFirst()
+                .or(() -> unplayedClubMatches.stream().findFirst())
                 .map(matchMapper::toSummary)
                 .orElse(null);
     }

@@ -161,6 +161,6 @@ public final class SampleData {
         gallery.save(new Gallery(3L, "Jornada 6 vs AOR Distrito XV", "Jornada 6 · Derrota 6-1",
                 "Ultimos 3 minutos de la 2ª parte.", MediaType.VIDEO, "/assets/videos/Ultimos_3mins_J6_2p.mp4"));
         gallery.save(new Gallery(4L, "Celebración Gol", "Jornada 5 · Victoria 6-3",
-                "Celebracion de nuestro Capitán vs Salken FC", MediaType.PHOTO, "/assets/images/CelebracionGol.jpg"))
+                "Celebracion de nuestro Capitán vs Salken FC", MediaType.PHOTO, "/assets/images/CelebracionGol.jpg"));
     }
 }

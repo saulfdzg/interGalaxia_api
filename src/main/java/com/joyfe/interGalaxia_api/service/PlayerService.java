@@ -52,15 +52,19 @@ public class PlayerService {
         List<Player> all = playerRepository.findAll();
 
         List<PlayerResponse> topScorers = all.stream()
-                .sorted(Comparator.comparingInt(Player::getGoals).reversed()
-                        .thenComparingInt(Player::getAssists).reversed())
+                .filter(player -> player.getGoals() > 0)
+                .sorted(Comparator.comparingInt(Player::getGoals)
+                        .thenComparingInt(Player::getAssists)
+                        .reversed())
                 .limit(5)
                 .map(playerMapper::toResponse)
                 .toList();
 
         List<PlayerResponse> topAssists = all.stream()
-                .sorted(Comparator.comparingInt(Player::getAssists).reversed()
-                        .thenComparingInt(Player::getGoals).reversed())
+                .filter(player -> player.getAssists() > 0)
+                .sorted(Comparator.comparingInt(Player::getAssists)
+                        .thenComparingInt(Player::getGoals)
+                        .reversed())
                 .limit(5)
                 .map(playerMapper::toResponse)
                 .toList();
