@@ -126,16 +126,16 @@ public final class SampleData {
                 "CDE Amet", "Futbol Champagne", true, 0, 2, List.of()));
 
         // Jornada 7
-        matches.save(new Match(31L, 6, LocalDate.of(2026, 12, 13), LocalTime.of(10, 0), "Polideportivo Moratalaz",
+        matches.save(new Match(31L, 7, LocalDate.of(2026, 12, 13), LocalTime.of(10, 0), "Polideportivo Moratalaz",
                 "Ratata CF", "Rayo patio FC", false, null, null, List.of()));
-        matches.save(new Match(32L, 6, LocalDate.of(2026, 12, 13), LocalTime.of(11, 0), "Polideportivo Moratalaz",
+        matches.save(new Match(32L, 7, LocalDate.of(2026, 12, 13), LocalTime.of(11, 0), "Polideportivo Moratalaz",
                 "Futbol Champagne", "Cultural Mayonesa", false, null, null, List.of()));
-        matches.save(new Match(33L, 6, LocalDate.of(2026, 12, 13), LocalTime.of(12, 0), "Polideportivo Moratalaz",
+        matches.save(new Match(33L, 7, LocalDate.of(2026, 12, 13), LocalTime.of(12, 0), "Polideportivo Moratalaz",
                 "Inter Galaxia FS", "CDE Amet", false, null, null, List.of()));
-        matches.save(new Match(34L, 6, LocalDate.of(2026, 12, 13), LocalTime.of(13, 0), "Polideportivo Moratalaz",
+        matches.save(new Match(34L, 7, LocalDate.of(2026, 12, 13), LocalTime.of(13, 0), "Polideportivo Moratalaz",
                 "Nueva Orleans", "AOR Distrito XV", false, null, null, 
                 List.of()));
-        matches.save(new Match(34L, 6, LocalDate.of(2026, 12, 13), LocalTime.of(14, 0), "Polideportivo Moratalaz",
+        matches.save(new Match(35L, 7, LocalDate.of(2026, 12, 13), LocalTime.of(14, 0), "Polideportivo Moratalaz",
                 "Racing San Blas", "Salken FC", false, null, null, List.of()));
     }
 
